@@ -1,0 +1,58 @@
+name: uc-amd64
+version: "0.1"
+base: bare
+build-base: ubuntu@24.04
+
+platforms:
+  amd64:
+
+volumes:
+  pc:
+    schema: gpt
+    structure:
+      - name: mbr
+        type: mbr
+        size: 440
+      - name: ubuntu-seed
+        role: system-seed
+        filesystem: vfat
+        type: C12A7328-F81F-11D2-BA4B-00A0C93EC93B
+        size: 5G
+        offset: 4K
+
+filesystems:
+  default:
+    - mount: /
+      device: (volume/pc/ubuntu-seed)
+
+parts:
+  seed:
+    plugin: nil
+    source: src/
+    # useful plugin: uc-seed
+    # plugin options:
+    # preseed: true|false
+    # preseed-sign-key: keyname
+    # apparmor-features-dir: path/relative/to/stage
+    # sysfs-overlay: path/relative/to/stage
+    # arch: $CRAFT_ARCH_BUILD_FOR
+    # channel: <track>/<risk>
+    # snaps:
+    #   - foo[/track/risk]
+    #   - bar[/track/risk]
+    # components:
+    #   - foo+baz
+    # revisions: true # find seed.manifest in src/
+    # write-revisions: true # output to seed.manifest in $CRAFT_PART_INSTALL
+    # validation: ignore|enforce
+    # allow-snapd-kernel-mismatch: true
+    # assert:
+    #   - store.assert
+    #   - system-user.assert
+    #   - validation-set.assert
+    override-build: |
+      # Plugin behavior desired...
+      # The basic use-case is just to do what the model says.
+      # prepare the image based on src/model.assert and prepare it to $CRAFT_PART_INSTALL
+      # Adding a modified gadet snap
+      snap prepare-image model.assert "${CRAFT_PART_INSTALL}"
