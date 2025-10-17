@@ -14,7 +14,7 @@ volumes:
         role: system-data
         filesystem: vfat
         type: C12A7328-F81F-11D2-BA4B-00A0C93EC93B
-        size: 5G
+        size: 1200M
       - name: ubuntu-boot
         role: system-boot
         filesystem: ext4
@@ -24,7 +24,7 @@ volumes:
         role: system-data
         filesystem: ext4
         type: 0FC63DAF-8483-4772-8E79-3D69D8477DE4
-        size: 1G
+        size: 32M
       - name: ubuntu-data
         role: system-data
         filesystem: ext4
@@ -66,7 +66,7 @@ parts:
       # The basic use-case is just to do what the model says.
       # prepare the image based on src/model.assert and prepare it to $CRAFT_PART_INSTALL
       # Adding a modified gadet snap
-      snap prepare-image model.assert "${CRAFT_PART_INSTALL}"
+      snap prepare-image model.assert --snap pc_24-0.2_amd64.snap "${CRAFT_PART_INSTALL}"
     organize:
       system-seed: /
     prime:
