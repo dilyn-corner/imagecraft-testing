@@ -52,3 +52,5 @@ parts:
       # prepare the image based on src/model.assert and prepare it to $CRAFT_PART_INSTALL
       # Adding a modified gadet snap
       snap prepare-image model.assert "${CRAFT_PART_INSTALL}"
+    prime:
+      - -kernel/
